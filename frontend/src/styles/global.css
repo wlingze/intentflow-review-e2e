@@ -15,6 +15,10 @@ html {
 body {
   margin: 0;
   overflow: hidden;
+}
+
+#root {
+  overflow: hidden;
   color: var(--ink);
   font: 13px/1.5 var(--sans);
   background:
@@ -27,7 +31,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-[data-theme="light"] body {
+:root[data-theme="light"] #root, :host([data-theme="light"]) #root {
   background: var(--bg);
 }
 
@@ -131,7 +135,7 @@ pre {
   border-color: color-mix(in srgb, var(--green) 86%, white);
 }
 
-[data-theme="light"] .btnPrimary {
+:root[data-theme="light"] .btnPrimary, :host([data-theme="light"]) .btnPrimary {
   color: #fff;
 }
 
@@ -259,19 +263,19 @@ pre {
    颜色来自所在单元格：新增行深绿，删除行深红。 */
 .chg { border-radius: 2px; background: var(--chg, var(--chg-add)); }
 .tok-keyword {
-  color: #cf222e;
+  color: var(--tok-keyword);
 }
 
 .tok-string {
-  color: #0a3069;
+  color: var(--tok-string);
 }
 
 .tok-comment {
-  color: #6e7781;
+  color: var(--tok-comment);
 }
 
 .tok-number {
-  color: #0550ae;
+  color: var(--tok-number);
 }
 
 .tok-literal {
