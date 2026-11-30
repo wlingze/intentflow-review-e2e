@@ -1,0 +1,319 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: auto;
+  flex: 1;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 12px 9px;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.sub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--faint);
+  font: 10px/1.4 var(--mono);
+}
+
+.toggle {
+  flex: none;
+  height: 24px;
+  padding: 0 7px;
+  font-size: 10px;
+}
+
+.toggle[aria-pressed='true'] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.expandAll {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 19px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--faint);
+}
+
+.expandAll:hover {
+  border-color: var(--line);
+  background: var(--panel-2);
+  color: var(--ink);
+}
+
+.fileRowFlash {
+  background: var(--accent-soft);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 3px 0 8px;
+}
+
+.tree {
+  padding: 2px 0;
+}
+
+.dir {
+  margin: 0;
+}
+
+.dirRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 25px;
+  font-weight: 500;
+  padding-right: 10px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--ink);
+  font-size: 12.5px;
+}
+
+.dirRow::-webkit-details-marker {
+  display: none;
+}
+
+.dirRow:hover {
+  background: var(--panel-2);
+}
+
+.chevron {
+  flex: none;
+  transition: transform 0.12s;
+  color: var(--faint);
+}
+
+details[open] > .dirRow > .chevron {
+  transform: rotate(90deg);
+}
+
+.folder {
+  flex: none;
+  color: #54aeff;
+}
+
+.dirName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.count {
+  margin-left: auto;
+  padding: 1px 5px;
+  border-radius: 99px;
+  background: var(--panel-2);
+  color: var(--faint);
+  font: 9px/1.4 var(--mono);
+}
+
+.fileRow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  height: 25px;
+  font-weight: 500;
+  padding-right: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  font-size: 12.5px;
+}
+
+.fileRow:hover {
+  background: var(--panel-2);
+  color: var(--ink);
+}
+
+/* 正在 diff 面板里显示的文件：灰色。点开的那一个：蓝色。 */
+.fileRowOnScreen, .fileRowOnScreen:hover { background: var(--panel-2); }
+.fileRowOnScreen .fileName, .fileRowOnScreen .fileIcon { color: var(--dim); }
+.fileRowActive, .fileRowActive:hover { background: var(--blue-soft); box-shadow: inset 2px 0 var(--blue); }
+.fileRowActive .fileName, .fileRowActive .fileIcon { color: var(--blue); }
+
+.fileIcon {
+  flex: none;
+}
+
+.fileRowDone .fileIcon {
+  opacity: .55;
+}
+
+.fileName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status {
+  font: 700 9px/1 var(--mono);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.added {
+  color: var(--green);
+  background: var(--green-soft);
+}
+
+.removed {
+  color: var(--red);
+  background: var(--red-soft);
+}
+
+.modified {
+  color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.renamed {
+  color: var(--blue);
+  background: var(--blue-soft);
+}
+
+.unchanged {
+  color: var(--faint);
+}
+
+.diffstat {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+  font: 10px/1 var(--mono);
+}
+
+.plus {
+  color: var(--green);
+}
+
+.minus {
+  color: var(--red);
+}
+
+
+.empty {
+  padding: 24px 14px;
+  color: var(--faint);
+  font-size: 11.5px;
+}
+
+.summaryWrap {
+  flex: none;
+  padding: 8px 14px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.summaryBar {
+  display: flex;
+  height: 4px;
+  gap: 1px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--panel-2);
+}
+
+.summaryBar i {
+  display: block;
+  min-width: 2px;
+}
+
+.summaryAdded { background: var(--green); }
+.summaryModified { background: var(--amber); }
+.summaryRemoved { background: var(--red); }
+
+.summaryLegend {
+  display: flex;
+  gap: 9px;
+  margin-top: 6px;
+  color: var(--faint);
+  font: 8.5px/1 var(--mono);
+}
+
+.summaryLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.summaryLegend i {
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+}
+
+.legendAdded { background: var(--green); }
+.legendModified { background: var(--amber); }
+.legendRemoved { background: var(--red); }
+
+.factCount {
+  display: inline-flex;
+  gap: 5px;
+  color: var(--faint);
+  font: 10px/1.3 var(--mono);
+  white-space: nowrap;
+}
+
+.factCount b {
+  color: var(--dim);
+  font-weight: 650;
+}
+
+.filterInput { margin: 0 10px 8px; min-width: 0; padding: 7px 9px; border: 1px solid var(--line-strong); border-radius: 5px; color: var(--ink); background: var(--panel); font: 12px var(--sans); }
+
+.dirRowDone .dirName {
+  color: var(--faint);
+}
+
+.dirRowDone .folder {
+  color: var(--faint);
+}
+
+.fileRowDone .fileName {
+  color: var(--faint);
+  text-decoration: line-through;
+  text-decoration-color: var(--line-strong);
+}
+
+.check {
+  flex: none;
+  margin-left: 4px;
+  color: var(--green);
+  font-size: 10px;
+}
+
+.foot {
+  flex: none;
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+  color: var(--faint);
+  font: 10px var(--mono);
+}
+
+.commentCount { display: inline-flex; align-items: center; gap: 2px; margin-left: auto; color: var(--blue); font: 10px/1 var(--mono); }
+.commentCount + .count { margin-left: 4px; }
