@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">
-  <rect width="320" height="200" fill="#0b1020"/>
-  <circle cx="80" cy="100" r="48" fill="#f5b301"/>
-  <rect x="150" y="60" width="130" height="80" rx="12" fill="#2f81f7"/>
-  <text x="160" y="108" font-family="sans-serif" font-size="20" fill="#ffffff">intentflow</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#111827"/>
+  <rect x="60" y="60" width="300" height="180" rx="16" fill="#f59e0b"/>
+  <rect x="400" y="60" width="340" height="180" rx="16" fill="#3b82f6"/>
+  <rect x="60" y="280" width="460" height="160" rx="16" fill="#10b981"/>
+  <circle cx="680" cy="360" r="80" fill="#ef4444"/>
 </svg>
